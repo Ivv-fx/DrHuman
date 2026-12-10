@@ -21,6 +21,7 @@ export interface VoiceHookResult {
   isConnecting:  boolean;
   isConnected:   boolean;
   transcript:    string;
+  error?:         string | null;
   startCall:     (agentId: string, metadata?: Record<string, string>) => Promise<void>;
   endCall:       () => void;
 }

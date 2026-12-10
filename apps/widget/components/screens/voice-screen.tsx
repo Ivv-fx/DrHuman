@@ -31,6 +31,7 @@ export function VoiceScreen() {
     isConnecting,
     isConnected,
     transcript,
+    error,
     startCall,
     endCall,
     agentId,
@@ -184,7 +185,7 @@ export function VoiceScreen() {
               ? "Setting up your voice session"
               : isConnected
               ? "Speak naturally, the AI is ready"
-              : "Your call has ended"}
+              : error || "Your call has ended"}
           </p>
         </div>
 

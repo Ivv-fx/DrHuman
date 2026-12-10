@@ -13,8 +13,7 @@ export function useVapi(conversationId?: string, chatHistory: any[] = []) {
   const createMessage = useMutation(api.messages.create);
 
   const [vapi] = useState(() => new Vapi(
-    process.env.NEXT_PUBLIC_VAPI_PUBLIC_KEY ||
-    "44fe773a-5d18-4f8b-839f-e9b7b47123d8"
+    process.env.NEXT_PUBLIC_VAPI_PUBLIC_KEY || ""
   ));
 
   const playChime = () => {
