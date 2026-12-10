@@ -41,7 +41,13 @@ export function SelectionScreen() {
     setVoiceProvider(orgSettings.voiceProvider as any);
     setBusinessName(orgSettings.businessName ?? null);
     setSystemPrompt(orgSettings.systemPrompt ?? null);
-    if (orgSettings.voiceProvider === "vapi")    setVoiceAgentId(orgSettings.vapiAssistantId ?? null);
+    if (orgSettings.voiceProvider === "vapi") {
+      setVoiceAgentId(
+        orgSettings.vapiAssistantId ||
+        process.env.NEXT_PUBLIC_VAPI_SQUAD_ID ||
+        "cea37809-879a-4353-ae05-572ca096ad43"
+      );
+    }
     if (orgSettings.voiceProvider === "dograh") { setVoiceAgentId(orgSettings.dograhAgentId ?? null); setDograhBase(orgSettings.dograhBaseUrl ?? null); }
     if (orgSettings.voiceProvider === "gemini")  setGeminiModel(orgSettings.geminiModel ?? "gemini-2.0-flash-live-001");
   }, [orgSettings, setVoiceProvider, setVoiceAgentId, setDograhBase, setSystemPrompt, setBusinessName, setGeminiModel]);

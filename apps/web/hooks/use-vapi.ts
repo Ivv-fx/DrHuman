@@ -12,7 +12,10 @@ export function useVapi(conversationId?: string, chatHistory: any[] = []) {
   
   const createMessage = useMutation(api.messages.create);
 
-  const [vapi] = useState(() => new Vapi(process.env.NEXT_PUBLIC_VAPI_PUBLIC_KEY || ""));
+  const [vapi] = useState(() => new Vapi(
+    process.env.NEXT_PUBLIC_VAPI_PUBLIC_KEY ||
+    "44fe773a-5d18-4f8b-839f-e9b7b47123d8"
+  ));
 
   const playChime = () => {
     try {
@@ -117,8 +120,13 @@ export function useVapi(conversationId?: string, chatHistory: any[] = []) {
         ];
 
         const assistantId = process.env.NEXT_PUBLIC_VAPI_ASSISTANT_ID;
-        
-        if (assistantId) {
+        const squadId =
+          process.env.NEXT_PUBLIC_VAPI_SQUAD_ID ||
+          "cea37809-879a-4353-ae05-572ca096ad43";
+
+        if (squadId) {
+          await vapi.start(undefined, { model: { messages: vapiMessages } as any }, squadId);
+        } else if (assistantId) {
           await vapi.start(assistantId, {
             model: { messages: vapiMessages } as any
           });
